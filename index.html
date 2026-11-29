@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>California light-duty vehicles by fuel type and ZIP code (DMV, as of December 31, 2025)</title><meta name="description" content="How many light-duty vehicles are registered in each California ZIP code and county, broken down by fuel type - gasoline, hybrid, plug-in hybrid, battery el">
+<style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;color:#1f2328;background:#fff}
+a{color:#c2410c}table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}th,td{border:1px solid #d0d7de;padding:4px 8px;text-align:left}
+code{background:#f6f8fa;padding:1px 4px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow-x:auto}.dl{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 16px}
+footer{margin-top:40px;font-size:14px;color:#57606a}</style></head><body>
+<div class="dl"><strong>Download:</strong><ul><li><a href="california-vehicles-by-fuel-type-county-2025-12.csv" download>california-vehicles-by-fuel-type-county-2025-12.csv</a> (4 KB)</li><li><a href="california-vehicles-by-fuel-type-county-2025-12.json" download>california-vehicles-by-fuel-type-county-2025-12.json</a> (21 KB)</li><li><a href="california-vehicles-by-fuel-type-zip-2025-12.csv" download>california-vehicles-by-fuel-type-zip-2025-12.csv</a> (152 KB)</li><li><a href="california-vehicles-by-fuel-type-zip-2025-12.json" download>california-vehicles-by-fuel-type-zip-2025-12.json</a> (860 KB)</li></ul><a href="https://github.com/irvineautosales/california-vehicles-by-fuel-type-zip">Source and rebuild script on GitHub</a></div>
+<h1>California light-duty vehicles by fuel type and ZIP code (DMV, as of December 31, 2025)</h1>
+<p>How many light-duty vehicles are registered in each California ZIP code and county, broken down by fuel type - gasoline, hybrid, plug-in hybrid, battery electric, diesel and others - with EV and ZEV shares, the share of model-year 2015-and-older vehicles and battery-EV growth since January 1, 2021. Built from California DMV open data on data.ca.gov.</p>
+<ul>
+<li><strong>Dataset page:</strong> <a href="https://www.irvineautosales.com/tools/california-vehicles-by-fuel-type-zip/">https://www.irvineautosales.com/tools/california-vehicles-by-fuel-type-zip/</a></li>
+<li><strong>Publisher:</strong> Irvine Used Cars (irvineautosales.com), Irvine, California</li>
+<li><strong>Source:</strong> California Department of Motor Vehicles, Vehicle Fuel Type Count by Zip Code (data.ca.gov) - <a href="https://data.ca.gov/dataset/vehicle-fuel-type-count-by-zip-code">https://data.ca.gov/dataset/vehicle-fuel-type-count-by-zip-code</a></li>
+<li><strong>Source data as of / retrieved:</strong> DMV registrations as of 2025-12-31 (comparison: 2021-01-01) / retrieved 2026-11-28</li>
+<li><strong>Coverage:</strong> All California ZIP codes (1,802) and 58 counties; light-duty vehicles</li>
+<li><strong>License of this processed dataset:</strong> CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - please credit "Irvine Used Cars, irvineautosales.com" and link to the dataset page.</li>
+<li><strong>License of the source:</strong> California open data published by the DMV on data.ca.gov (no specific license stated on the dataset page; State of California open data terms apply)</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><code>california-vehicles-by-fuel-type-zip-2025-12.csv</code> - 1,802 rows, 155 KB</li>
+<li><code>california-vehicles-by-fuel-type-zip-2025-12.json</code> - 1,802 rows, 880 KB</li>
+<li><code>california-vehicles-by-fuel-type-county-2025-12.csv</code> - 58 rows, 5 KB</li>
+<li><code>california-vehicles-by-fuel-type-county-2025-12.json</code> - 58 rows, 22 KB</li>
+<li><code>build_dataset.py</code> + <code>common.py</code> - the scripts that download the official source files and rebuilds everything (Python 3, standard library only).</li>
+</ul>
+<h2>Data dictionary</h2>
+<h3><code>california-vehicles-by-fuel-type-zip-2025-12.csv</code> / <code>.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zip</code></td>
+<td>5-digit ZIP code (registered owner address).</td>
+</tr>
+<tr>
+<td><code>county</code></td>
+<td>County from the ZIP code (U.S. Census 2020 ZCTA-county file, largest land share).</td>
+</tr>
+<tr>
+<td><code>light_duty_vehicles</code></td>
+<td>Registered light-duty vehicles, all fuel types.</td>
+</tr>
+<tr>
+<td><code>gasoline</code></td>
+<td>Gasoline vehicles.</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>Hybrid gasoline (not plug-in).</td>
+</tr>
+<tr>
+<td><code>plug_in_hybrid</code></td>
+<td>Plug-in hybrids.</td>
+</tr>
+<tr>
+<td><code>battery_electric</code></td>
+<td>Battery-electric vehicles.</td>
+</tr>
+<tr>
+<td><code>diesel</code></td>
+<td>Diesel and diesel hybrid.</td>
+</tr>
+<tr>
+<td><code>flex_fuel</code></td>
+<td>Flex-fuel (gasoline/E85).</td>
+</tr>
+<tr>
+<td><code>hydrogen</code></td>
+<td>Hydrogen fuel cell (incl. DMV "plug-in hydrogen").</td>
+</tr>
+<tr>
+<td><code>natural_gas</code></td>
+<td>Natural gas.</td>
+</tr>
+<tr>
+<td><code>other</code></td>
+<td>Other fuel types as coded by DMV.</td>
+</tr>
+<tr>
+<td><code>zev_share_pct</code></td>
+<td>Battery electric + plug-in hybrid + hydrogen, percent of light-duty vehicles.</td>
+</tr>
+<tr>
+<td><code>battery_electric_share_pct</code></td>
+<td>Battery electric, percent of light-duty vehicles.</td>
+</tr>
+<tr>
+<td><code>hybrid_share_pct</code></td>
+<td>Hybrid (not plug-in), percent of light-duty vehicles.</td>
+</tr>
+<tr>
+<td><code>tesla_share_of_bev_pct</code></td>
+<td>Tesla share of the battery-electric vehicles in the ZIP, percent.</td>
+</tr>
+<tr>
+<td><code>model_year_2015_or_older_pct</code></td>
+<td>Share of vehicles with model year 2015 or older (DMV "&lt;2012" bucket included), percent.</td>
+</tr>
+<tr>
+<td><code>light_duty_vehicles_2021</code></td>
+<td>Light-duty vehicles in the ZIP as of January 1, 2021.</td>
+</tr>
+<tr>
+<td><code>battery_electric_2021</code></td>
+<td>Battery-electric vehicles as of January 1, 2021.</td>
+</tr>
+<tr>
+<td><code>battery_electric_change_since_2021</code></td>
+<td>Change in battery-electric vehicles from Jan 1, 2021 to Dec 31, 2025.</td>
+</tr>
+</tbody>
+</table>
+<h3><code>california-vehicles-by-fuel-type-county-2025-12.csv</code> / <code>.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>county</code></td>
+<td>County from the ZIP code (U.S. Census 2020 ZCTA-county file, largest land share).</td>
+</tr>
+<tr>
+<td><code>light_duty_vehicles</code></td>
+<td>Registered light-duty vehicles, all fuel types.</td>
+</tr>
+<tr>
+<td><code>gasoline</code></td>
+<td>Gasoline vehicles.</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>Hybrid gasoline (not plug-in).</td>
+</tr>
+<tr>
+<td><code>plug_in_hybrid</code></td>
+<td>Plug-in hybrids.</td>
+</tr>
+<tr>
+<td><code>battery_electric</code></td>
+<td>Battery-electric vehicles.</td>
+</tr>
+<tr>
+<td><code>diesel</code></td>
+<td>Diesel and diesel hybrid.</td>
+</tr>
+<tr>
+<td><code>flex_fuel</code></td>
+<td>Flex-fuel (gasoline/E85).</td>
+</tr>
+<tr>
+<td><code>hydrogen</code></td>
+<td>Hydrogen fuel cell (incl. DMV "plug-in hydrogen").</td>
+</tr>
+<tr>
+<td><code>natural_gas</code></td>
+<td>Natural gas.</td>
+</tr>
+<tr>
+<td><code>other</code></td>
+<td>Other fuel types as coded by DMV.</td>
+</tr>
+<tr>
+<td><code>zev_share_pct</code></td>
+<td>Battery electric + plug-in hybrid + hydrogen, percent of light-duty vehicles.</td>
+</tr>
+<tr>
+<td><code>battery_electric_share_pct</code></td>
+<td>Battery electric, percent of light-duty vehicles.</td>
+</tr>
+<tr>
+<td><code>battery_electric_2021</code></td>
+<td>Battery-electric vehicles as of January 1, 2021.</td>
+</tr>
+<tr>
+<td><code>battery_electric_growth_pct_since_2021</code></td>
+<td>Percent growth in battery-electric vehicles since January 1, 2021 (county table).</td>
+</tr>
+</tbody>
+</table>
+<h2>Method and caveats</h2>
+<ul>
+<li>Light-duty vehicles only (DMV "Light" duty). Heavy-duty and unknown-duty rows are excluded.</li>
+<li>The newest DMV file is labelled "1/1/2026" and its rows are dated 12/31/2025; the comparison file is dated 1/1/2021.</li>
+<li>ZIP codes are DMV registration addresses; only ZIP codes that exist as Census ZCTAs in California are kept (PO-box-only and out-of-state ZIPs are dropped).</li>
+<li>ZEV here = battery electric + plug-in hybrid + hydrogen fuel cell, using DMV fuel categories.</li>
+</ul>
+<h2>Key findings (computed from this release)</h2>
+<ol>
+<li>California had 28,821,680 light-duty vehicles registered in 1,802 ZIP codes as of December 31, 2025; 1,727,374 (6.0%) are battery electric, 456,429 (1.6%) plug-in hybrids and 2,031,133 (7.0%) conventional hybrids.</li>
+<li>Battery-electric registrations grew from 369,231 (Jan 1, 2021) to 1,727,374 - about 4.7x in five years (same ZIP codes).</li>
+<li>Orange County: 2,417,335 light-duty vehicles, 8.6% battery electric and 10.6% ZEV overall - #6 of 58 counties by ZEV share.</li>
+<li>Irvine ZIP codes (92602, 92603, 92604, 92606, 92612, 92614, 92617, 92618, 92620): 40,959 battery EVs out of 222,860 light-duty vehicles (18.4%).</li>
+<li>OC ZIP codes with the highest battery-EV share (5,000+ vehicles): 92618 (24.3%), 92657 (21.9%), 92602 (21.6%), 92603 (20.0%), 92620 (19.5%).</li>
+<li>46.5% of California light-duty vehicles are model year 2015 or older.</li>
+</ol>
+<h2>How to cite</h2>
+<p>Irvine Used Cars (2026). <em>California light-duty vehicles by fuel type and ZIP code (DMV, as of December 31, 2025)</em> (release 2026-11-28). Based on California Department of Motor Vehicles, Vehicle Fuel Type Count by Zip Code (data.ca.gov). <a href="https://www.irvineautosales.com/tools/california-vehicles-by-fuel-type-zip/">https://www.irvineautosales.com/tools/california-vehicles-by-fuel-type-zip/</a></p>
+<p>This dataset is provided as-is for information; it is not legal, tax or safety advice. Always confirm with the official source.</p>
+<footer>Published by Irvine Used Cars, Irvine, California. Data is provided as is; not legal, tax or financial advice.</footer>
+</body></html>
